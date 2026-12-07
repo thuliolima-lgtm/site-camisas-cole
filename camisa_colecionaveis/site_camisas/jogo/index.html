@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090c10">
+<title>Camisa Rara | Jogo da Memória</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stily.css">
+</head>
+<body>
+<div class="background-texture"></div>
+
+<header class="topbar">
+  <a class="brand" href="#">CAMISA<span>RARA</span><small>®</small></a>
+  <div class="header-right">
+    <button class="coin-wallet ranking-btn" id="openRankingBtn" title="Ver Ranking">
+      <span>🏆</span>
+      <strong>RANKING</strong>
+    </button>
+  </div>
+</header>
+
+<main class="main-container">
+  <section class="page active">
+    <div class="page-heading centered">
+      <span class="eyebrow">DESAFIO DE UNIFORMES</span>
+      <h1>JOGO DA <span>MEMÓRIA.</span></h1>
+      <p>Encontre os pares das camisas lendárias no menor tempo e com o menor número de tentativas!</p>
+    </div>
+
+    <!-- PAINEL DE CONTROLE E ESTATÍSTICAS DO JOGO -->
+    <div class="game-hud">
+      <div class="hud-card">
+        <small>DIFICULDADE</small>
+        <select id="difficultySelect">
+          <option value="easy">Fácil (6 Pares)</option>
+          <option value="medium" selected>Médio (8 Pares)</option>
+          <option value="hard">Difícil (12 Pares)</option>
+        </select>
+      </div>
+      <div class="hud-card">
+        <small>TEMPO</small>
+        <strong id="timer">00:00</strong>
+      </div>
+      <div class="hud-card">
+        <small>TENTATIVAS</small>
+        <strong id="moves">0</strong>
+      </div>
+      <div class="hud-card">
+        <small>PARES ENCONTRADOS</small>
+        <strong id="matches">0 / 8</strong>
+      </div>
+    </div>
+
+    <!-- TABULEIRO DAS CARTAS -->
+    <div class="memory-grid medium" id="memoryGrid"></div>
+
+    <div class="actions-row">
+      <button class="primary-button" id="restartBtn">NOVO JOGO ↺</button>
+    </div>
+  </section>
+</main>
+
+<!-- MODAL PARA REGISTRAR NOME DO JOGADOR -->
+<div class="modal-overlay" id="winModal">
+  <div class="modal-content text-center">
+    <h2>🏆 PARABÉNS!</h2>
+    <p class="modal-desc">Você completou o jogo!</p>
+    
+    <div class="win-stats-preview">
+      <div><small>TEMPO</small><strong id="winTime">00:00</strong></div>
+      <div><small>TENTATIVAS</small><strong id="winMoves">0</strong></div>
+    </div>
+
+    <div class="input-group">
+      <label for="playerNameInput">DIGITE SEU NOME PARA O RANKING:</label>
+      <input type="text" id="playerNameInput" maxlength="15" placeholder="Ex: Thulio" autocomplete="off">
+    </div>
+
+    <button class="primary-button full-width" id="saveScoreBtn">SALVAR NO RANKING ↗</button>
+  </div>
+</div>
+
+<!-- MODAL DE RANKING -->
+<div class="modal-overlay" id="rankingModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>🏆 RANKING <span>GERAL</span></h2>
+      <button class="close-modal" id="closeRankingBtn">&times;</button>
+    </div>
+    <div class="ranking-list" id="rankingList"></div>
+    <button class="clear-ranking-btn" id="clearRankingBtn">Limpar Histórico</button>
+  </div>
+</div>
+
+<footer>
+  <a class="footer-brand" href="#">CAMISA<span>RARA</span></a>
+  <p>Jogo da Memória • Desafio de Colecionáveis</p>
+  <small>PROJETO ACADÊMICO • 2026</small>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
