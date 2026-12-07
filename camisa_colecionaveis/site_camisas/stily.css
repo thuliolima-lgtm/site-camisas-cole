@@ -36,7 +36,7 @@
 .collection-actions{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:-3px 0 18px}
 .favorite-filter{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:11px;cursor:pointer}
 .favorite-filter input{accent-color:var(--green);width:16px;height:16px}
-.shirt-card{padding-top:38px}
+.managed-shirt-card{padding-top:38px}
 .favorite-button{position:absolute;z-index:2;top:10px;left:12px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#0b1118;color:#aeb8c3;font-size:22px;line-height:1;cursor:pointer}
 .favorite-button.is-favorite{color:#f2c65b;border-color:#f2c65b88;background:#f2c65b18}
 .shirt-management{display:flex;gap:7px;margin-top:12px}
